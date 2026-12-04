@@ -10,7 +10,7 @@ applyTheme(initialTheme())
 
 // Register the offline app shell on the deployed HTTPS site. The worker
 // precaches the built app, explainer, fonts and local assets during install.
-if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+if (!__CHIRP_SINGLE_FILE__ && 'serviceWorker' in navigator && window.location.protocol === 'https:') {
   window.addEventListener('load', () => {
     void navigator.serviceWorker.register('/sw.js').catch((error: unknown) => {
       console.warn('Chirp could not register its offline service worker:', error)

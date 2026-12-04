@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+
 import Spectrum from './components/Spectrum';
 import { play, startCapture, type Capture } from './audio/audioIO';
 import {
@@ -1671,7 +1672,12 @@ function App() {
         </span>
         <span className="spacer" />
         {/* A page of its own, so its sound demos can never play over this app's transfers. */}
-        <a className="btn explain-toggle" href="/explain/">
+        <a
+          className="btn explain-toggle"
+          href={__CHIRP_SINGLE_FILE__ ? 'https://chirp.hex.dance/explain/' : '/explain/'}
+          target={__CHIRP_SINGLE_FILE__ ? '_blank' : undefined}
+          rel={__CHIRP_SINGLE_FILE__ ? 'noopener noreferrer' : undefined}
+        >
           [ ? EXPLAIN THIS ]
         </a>
         <span className="credits">

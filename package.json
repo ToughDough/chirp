@@ -11,7 +11,8 @@
     "bench": "node scripts/bench.ts",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
-    "lint": "eslint . --report-unused-disable-directives --max-warnings 0"
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "build:single": "tsc --noEmit && vite build --config vite.single.config.js && node scripts/inline-single.mjs"
   },
   "dependencies": {
     "react": "^18.2.0",

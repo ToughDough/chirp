@@ -152,3 +152,16 @@ The deploy workflow runs lint and tests before building. The simulator is not a 
 - TypeScript
 - Vite
 - Web Audio API
+
+
+## Single-file distribution
+
+Build a portable, self-contained HTML copy of the main app:
+
+```sh
+npm run build:single
+```
+
+The result is `dist-single/chirp.html`. Its JavaScript, CSS, and Unifont font are embedded in that one file; it does not need the PWA's service worker, a network connection, or a separate asset folder. Share the HTML file directly.
+
+Open it through a file manager or browser that serves local HTML on `localhost` so the browser can grant microphone access. Allow microphone permission when prompted. The optional **EXPLAIN THIS** link opens the hosted explainer page; sending and receiving audio do not use that site.

@@ -4,6 +4,7 @@ import { resolve } from 'path'
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  define: { __CHIRP_SINGLE_FILE__: 'false' },
   plugins: [react()],
   base: '/',
   build: {

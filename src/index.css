@@ -1,7 +1,7 @@
 /* Unifont is an 8×16 bitmap face; everything is laid out on that cell grid. */
 @font-face {
   font-family: 'Unifont';
-  src: url('/unifont.woff') format('woff');
+  src: url('./assets/unifont.woff') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
