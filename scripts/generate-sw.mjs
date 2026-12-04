@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { dirname } from 'node:path'
 
-const distDir = fileURLToPath(new URL('../dist/', import.meta.url))
+const distDir = path.resolve(dirname(fileURLToPath(import.meta.url)), '../dist')
 
 async function collectFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true })
@@ -129,4 +130,4 @@ self.addEventListener('fetch', (event) => {
 `
 
 await writeFile(path.join(distDir, 'sw.js'), worker, 'utf8')
-console.log(`Generated dist/sw.js: ${precacheUrls.length} files, cache ${cacheName}`)
+process.stdout.write(`Generated dist/sw.js: ${precacheUrls.length} files, cache ${cacheName}\n`)
