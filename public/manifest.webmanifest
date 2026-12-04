@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Chirp — Audio Data Transfer",
+  "short_name": "Chirp",
+  "description": "Transfer text and files between nearby devices using sound.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0c10",
+  "theme_color": "#0a0c10",
+  "icons": [
+    {
+      "src": "/chirp.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
