@@ -9,9 +9,8 @@ const outputHtml = path.join(outDir, 'chirp.html')
 const inlinedAssetPaths = new Set()
 
 function attribute(tag, name) {
-  const escaped = name.replace(/[.*+?^$()|[\]\\]/g, '\\$&')
-  const match = tag.match(new RegExp('\\b' + escaped + '\\s*=\\s*(["\\'])(.*?)\\1', 'i'))
-  return match?.[2]
+  const match = tag.match(new RegExp('\\b' + name + '="([^"]*)"', 'i'))
+  return match?.[1]
 }
 
 function localAssetPath(url) {
