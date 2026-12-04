@@ -36,6 +36,7 @@ async function replaceAsync(source, regex, replacer) {
 let html = await readFile(inputHtml, 'utf8')
 let inlinedScripts = 0
 let inlinedStyles = 0
+const inlinedCss = []
 
 html = await replaceAsync(html, /<script\b[^>]*>[\s\S]*?<\/script>/gi, async (tag) => {
   const src = attribute(tag, 'src')
@@ -56,6 +57,7 @@ html = await replaceAsync(html, /<link\b[^>]*>/gi, async (tag) => {
     const css = await readFile(file, 'utf8')
     inlinedAssetPaths.add(file)
     inlinedStyles += 1
+    inlinedCss.push(css)
     return '<style>\n' + css.replace(/<\/style/gi, '<\\/style') + '\n</style>'
   }
   if (rel === 'modulepreload') return ''
@@ -77,10 +79,12 @@ if (/<link\b[^>]*\bhref\s*=/i.test(html)) {
 if (/<(?:img|audio|video|source|iframe)\b[^>]*\bsrc\s*=/i.test(html)) {
   throw new Error('The HTML still contains an external media resource.')
 }
-for (const match of html.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/gi)) {
-  const url = match[2].trim()
-  if (url && !url.startsWith('data:') && !url.startsWith('#')) {
-    throw new Error('The CSS still references an external asset: ' + url)
+for (const css of inlinedCss) {
+  for (const match of css.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/gi)) {
+    const url = match[2].trim()
+    if (url && !url.startsWith('data:') && !url.startsWith('#')) {
+      throw new Error('The CSS still references an external asset: ' + url)
+    }
   }
 }
 if (!html.includes('data:font/woff;base64,')) {
