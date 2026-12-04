@@ -10,6 +10,18 @@
   "theme_color": "#0a0c10",
   "icons": [
     {
+      "src": "/chirp-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/chirp-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/chirp.svg",
       "sizes": "any",
       "type": "image/svg+xml",
