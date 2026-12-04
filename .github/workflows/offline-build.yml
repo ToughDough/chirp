@@ -1,0 +1,43 @@
+name: Offline PWA build
+
+on:
+  push:
+    branches:
+      - offline-pwa
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build offline PWA
+        run: npm run build
+
+      - name: Upload installable site
+        uses: actions/upload-artifact@v4
+        with:
+          name: chirp-offline-pwa
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
